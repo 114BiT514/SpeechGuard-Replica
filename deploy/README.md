@@ -6,7 +6,9 @@
 
 目标：整套系统（pipeline + Gradio 前端）部署到华为云 ModelArts 昇腾 NPU 实例，公网可访问。
 
-口径：华为云 ModelArts + 昇腾 NPU（910B/310P）+ torch_npu（PyTorch 昇腾适配层）+ OBS 存储。
+口径：华为云 ModelArts + 昇腾 NPU（910B/310P）+ torch_npu（PyTorch 昇腾适配层）。
+OBS 存储为规划项；当前权重与环境保留于实例 EVS（`/home/ma-user/work`，含 `cloud_ops/`
+一键重建脚本；系统盘 pip 安装不持久，见验收报告 §3.7）。
 若课程硬性要求 MindSpore 框架：仅将 BERT NER 等单点换为 MindSpore Hub 等价实现，主链路不变。
 
 ---
@@ -21,7 +23,7 @@
 | 依赖 | 见 §2.2；关键版本 `gradio==4.44.1`、`huggingface-hub==0.29.1`、`pydantic==2.9.2`、`urllib3<2` |
 | 模型 | wav2vec2-large-960h-lv60-self + bert-large-cased-conll03，共 3.7GB（`data/hf-cache`） |
 | 单元测试 | `66 passed`（含 MP3 加解密、pipeline 端到端） |
-| NPU 推理 | `protect` 35.2s（含首次模型加载）+ `publish` 0.15s，三态 MP3/恢复音频全部产出 |
+| NPU 推理 | `protect` 39.3s（含首次模型加载）+ `publish` 0.15s，三态 MP3/恢复音频全部产出 |
 | 前端 | `0.0.0.0:7860`，设备自动选 `npu:0` |
 | 公网入口 | Gradio `share=True` 被平台代理拦截（frp 7000 端口 403）；改用 Pinggy SSH-over-443 临时公网链接，或 SSH 本地转发 |
 
@@ -152,8 +154,8 @@ python -m src.pipeline demo assets/sample_utt.wav \
     {"text": "POLITICS", "category": "vocab:politics", "t0": 1.64, "t1": 2.04},
     {"text": "RELIGION", "category": "vocab:religion", "t0": 2.2, "t1": 3.1}
   ],
-  "rtc": {"protect": 35.2, "publish": 0.146},
-  "recover_snr_db": 2.375
+  "rtc": {"protect": 39.33, "publish": 0.152},
+  "recover_snr_db": 7.62
 }
 ```
 

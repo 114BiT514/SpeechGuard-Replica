@@ -37,3 +37,7 @@ Thumbs.db
 # 大体积可再生缓存（不进 git）
 *.npz
 experiments/results/vctk_full_wer_cache.npz
+
+# SSH 密钥（deploy 文档引用 KeyPair-*.pem，严禁入库）
+*.pem
+*.key

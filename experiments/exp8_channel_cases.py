@@ -17,7 +17,7 @@
   resample_8k  16k→8k→16k（电话带宽；帧网格仍整除，作为"纯带宽损伤"对照）
   noise_10db   加性白噪 SNR=10dB
   rerecord     合成房间 IR 卷积 + 150-6500Hz 带通 + 30dB 底噪（翻录仿真）
-  trim_400ms   VAD 掐头 400ms（内容相对帧网格平移，超过 288ms 加密余量→边缘渗漏）
+  trim_400ms   VAD 掐头 400ms（内容相对帧网格平移；原设想的"边缘渗漏"经实测被证伪，见 F4）
 
 协议对齐：single 模式 dist∈(0.5,0.6) n∈[1,10]；检测在原始音频（与 pipeline/eval_fnr
 一致）；margin=8 帧；评估 ASR=Conformer beam=4；ASV=ECAPA 余弦。样本 test-clean
@@ -117,7 +117,8 @@ def _rerecord(wav, rng):
 
 def _trim(wav, ms):
     """VAD 掐头：内容左移 ms 毫秒（微信语音等会裁掉头部静音/弱音，
-    使内容相对帧网格平移——平移量超过加密余量即产生边缘渗漏）。"""
+    使内容相对帧网格平移）。原设想"平移超余量→边缘渗漏"，实测证伪：
+    密文随内容平移不变明文，真失效是可用性（F4）；single 模式声学恢复免疫（M1）。"""
     k = int(ms / 1000 * SR)
     y = np.zeros_like(wav)
     y[: len(wav) - k] = wav[k:]

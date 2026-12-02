@@ -139,7 +139,7 @@ def _redraw_fig10(ar, cmpd):
     matplotlib.rcParams["font.sans-serif"] = ["SimHei", "DejaVu Sans"]
     matplotlib.rcParams["axes.unicode_minus"] = False
     order = [("single", "单参数\n(公式2)"), ("mcadams", "McAdams"),
-             ("overo", "Overo"), ("voicemask", "VoiceMask†"),
+             ("overo", "Overo"), ("voicemask", "VoiceMask*"),
              ("speechguard_raw", "SpeechGuard\n(raw 抽样)"),
              ("speechguard_constrained", "SpeechGuard\n(本实现)")]
     vals = [ar["rates"][k]["success_rate"] * 100 for k, _ in order if k in ar["rates"]]
@@ -158,7 +158,7 @@ def _redraw_fig10(ar, cmpd):
     ax.set_ylabel("Attack success rate (%)")
     ax.set_ylim(0, max(vals) * 1.18)
     ax.set_title("Fig.10 复现（含 VoiceMask）：10,000 次 reducing 攻击成功率\n"
-                 "†VoiceMask 为时域方法，失真判据用信号 MSE 代理（口径见 json note）",
+                 "*VoiceMask 为时域方法，失真判据用信号 MSE 代理（口径见 json note）",
                  fontsize=9.5)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()

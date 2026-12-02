@@ -91,9 +91,9 @@ def main():
     ax = axes[1]
     seg = bundle["archive"][0]
     ax.plot(grid, multi_warp(grid, seg.beta, seg.alpha), lw=1.5, color="#b45536",
-            label="逆映射 m⁻¹(ω,α,β)=m(ω,β,α)")
+            label="逆映射 m(ω,β,α)（α/β 互换）")
     ax.plot(grid, grid, "k--", lw=1, label="恒等")
-    ax.set_xlabel("ω (rad)"); ax.set_ylabel("m⁻¹(ω)")
+    ax.set_xlabel("ω (rad)"); ax.set_ylabel("逆映射值")
     ax.set_title("逆扭曲（α/β 互换即恢复密钥）", fontsize=10)
     ax.legend(fontsize=8); ax.grid(alpha=0.3)
     fig.tight_layout()

@@ -34,7 +34,11 @@
    # 期望 {'torch': '2.1.0', 'npu_available': True, 'npu_count': 1, 'picked': 'npu:0'}
    ```
 3. **确认代码是仓库最新版**（本地打包上传，方法同 `deploy/README.md` §2.1；
-   沙箱下 scp 不可见时用 `cat file | ssh ... 'cat > file'` 管道法）。
+   沙箱下 scp 不可见时用 `cat file | ssh ... 'cat > file'` 管道法。
+   若系统盘被重置过，先跑 `bash /home/ma-user/work/cloud_ops/setup_env.sh`。
+   启动/隧道脚本一律用 `/home/ma-user/work/cloud_ops/` 下的**绝对路径**——
+   `~` 里的符号链接会随系统盘重置丢失（11-28 实测）。
+   冒烟前端用 gradio_client 时音频输入须 `handle_file(path)` 包装。）
 4. **干完活立刻停机**（控制台「停止」）：计算停止计费；EVS 保留费约 ¥25/月量级（以账单为准）。
 
 ---

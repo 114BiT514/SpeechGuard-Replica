@@ -1,0 +1,194 @@
+{
+ "protocol": {
+  "snrs_db": [
+   0,
+   10,
+   20
+  ],
+  "margin_frames": 8,
+  "asr": "Conformer beam=4",
+  "purpose": "审计补强：保密性全信道成立 + F7 摆正为静默完整性失效"
+ },
+ "A_attacker_no_decrypt_fnr": {
+  "0": {
+   "total": 120,
+   "survived": 0,
+   "fnr": 1.0
+  },
+  "10": {
+   "total": 120,
+   "survived": 0,
+   "fnr": 1.0
+  },
+  "20": {
+   "total": 120,
+   "survived": 3,
+   "fnr": 0.975
+  }
+ },
+ "B_survivor_localization_20db": {
+  "in_span": 7,
+  "out_span": 9,
+  "both": 0,
+  "details": [
+   {
+    "utt": "1089-134691-0020.flac",
+    "word": "HELLO",
+    "where": "out_span",
+    "occ": []
+   },
+   {
+    "utt": "1221-135767-0000.flac",
+    "word": "ELECTION",
+    "where": "out_span",
+    "occ": []
+   },
+   {
+    "utt": "1284-1181-0017.flac",
+    "word": "WIZARD",
+    "where": "out_span",
+    "occ": [
+     [
+      8.36,
+      9.16
+     ]
+    ]
+   },
+   {
+    "utt": "1284-134647-0001.flac",
+    "word": "ROMAN",
+    "where": "out_span",
+    "occ": []
+   },
+   {
+    "utt": "1284-134647-0005.flac",
+    "word": "FAITH",
+    "where": "out_span",
+    "occ": []
+   },
+   {
+    "utt": "1320-122617-0035.flac",
+    "word": "MYSELF",
+    "where": "out_span",
+    "occ": []
+   },
+   {
+    "utt": "2094-142345-0003.flac",
+    "word": "OPEN",
+    "where": "in_span",
+    "occ": [
+     [
+      1.24,
+      1.54
+     ]
+    ]
+   },
+   {
+    "utt": "2094-142345-0003.flac",
+    "word": "LARGE",
+    "where": "in_span",
+    "occ": [
+     [
+      0.66,
+      1.16
+     ]
+    ]
+   },
+   {
+    "utt": "2094-142345-0005.flac",
+    "word": "WIDE",
+    "where": "out_span",
+    "occ": []
+   },
+   {
+    "utt": "2094-142345-0009.flac",
+    "word": "WIDE",
+    "where": "out_span",
+    "occ": []
+   },
+   {
+    "utt": "2300-131720-0016.flac",
+    "word": "YORK",
+    "where": "in_span",
+    "occ": [
+     [
+      11.54,
+      11.88
+     ]
+    ]
+   },
+   {
+    "utt": "2300-131720-0016.flac",
+    "word": "NEW",
+    "where": "in_span",
+    "occ": [
+     [
+      11.32,
+      11.5
+     ]
+    ]
+   },
+   {
+    "utt": "2300-131720-0026.flac",
+    "word": "LAMP",
+    "where": "out_span",
+    "occ": [
+     [
+      15.62,
+      16.04
+     ]
+    ]
+   },
+   {
+    "utt": "2300-131720-0033.flac",
+    "word": "AMERICAN",
+    "where": "in_span",
+    "occ": [
+     [
+      6.66,
+      7.14
+     ]
+    ]
+   },
+   {
+    "utt": "237-134493-0016.flac",
+    "word": "YELLOW",
+    "where": "in_span",
+    "occ": [
+     [
+      8.98,
+      9.26
+     ]
+    ]
+   },
+   {
+    "utt": "237-134493-0016.flac",
+    "word": "ROAD",
+    "where": "in_span",
+    "occ": [
+     [
+      1.38,
+      1.94
+     ]
+    ]
+   }
+  ]
+ },
+ "C_naive_decrypt_fidelity": {
+  "0": {
+   "mean_span_corr": 0.403,
+   "mean_byte_change": 0.991,
+   "naive_dec_utt_wer": null
+  },
+  "10": {
+   "mean_span_corr": 0.429,
+   "mean_byte_change": 0.979,
+   "naive_dec_utt_wer": null
+  },
+  "20": {
+   "mean_span_corr": 0.455,
+   "mean_byte_change": 0.942,
+   "naive_dec_utt_wer": 28.28
+  }
+ }
+}

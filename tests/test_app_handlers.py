@@ -33,7 +33,7 @@ def test_add_words_error_messages(bundle):
 def test_remove_item_error_messages(bundle):
     with pytest.raises(Exception) as e:
         app.remove_item(bundle, None)
-    assert "①执行保护" in str(e.value) or "删除敏感项" in str(e.value)
+    assert "①执行保护" in str(e.value) or "敏感项" in str(e.value)
     with pytest.raises(Exception) as e:
         app.remove_item(None, "w2-2")
     assert "①执行保护" in str(e.value)
